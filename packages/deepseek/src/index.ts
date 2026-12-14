@@ -23,11 +23,13 @@ export function apply(context: Context): void {
 
     const pending = renders.get(agent) ?? renderAgentPreamble(agent);
     renders.set(agent, pending);
-    assembly.sections.unshift({
+    const section: (typeof assembly.sections)[number] & { order: number } = {
       name: "operator:memory",
+      order: -900,
       text: await pending,
       interpolate: false,
-    });
+    };
+    assembly.sections.unshift(section);
     return next();
   });
 }
