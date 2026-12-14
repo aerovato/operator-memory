@@ -1,19 +1,19 @@
 # DeepSeek Harness Adapter Implementation
 
-Last Updated: November 25, 2026
+Last Updated: December 14, 2026
 
 How `@aerovato/operator-deepseek` binds the general adapter contract to DeepSeek Harness. Command meaning and setup workflows stay in [`commands.md`](../commands.md) and [`../reference/implementation.md`](../reference/implementation.md).
 
 ## Package
 
-The published package is both a Cordis Host plugin and an installable DeepSeek bundle. Its `cordis.patch.yml` mounts the plugin under the stable `operator-memory` row. The build bundles `@aerovato/operator-core` and leaves DeepSeek runtime packages as compatible peers. All runtime peers carry `peerDependenciesMeta: optional: true`: profile installs run pnpm with `autoInstallPeers: false` and resolve the runtime from the dsh installation, not the profile's `node_modules`, so required peers would trip pnpm's "Issues with peer dependencies" warning on every install. dsh's own compatibility gate reads the `peerDependencies` ranges and ignores the meta, so version enforcement is unchanged.
+The published package is both a Cordis Host plugin and an installable DeepSeek bundle. Its `cordis.patch.yml` mounts the plugin under the stable `operator-memory` row. The build bundles `@aerovato/operator-core` and leaves DeepSeek runtime packages as peers. All runtime peers carry `peerDependenciesMeta: optional: true`: profile installs run pnpm with `autoInstallPeers: false` and resolve the runtime from the dsh installation, not the profile's `node_modules`, so required peers would trip pnpm's "Issues with peer dependencies" warning on every install. The adapter leaves DeepSeek Harness peer ranges unrestricted; the development dependencies remain pinned.
 
 
 ## Preamble Injection
 
 The adapter registers one asynchronous `system-prompt/assemble` waterfall listener. The first assembly for a live Agent renders the complete Core preamble from that Agent's Session `cwd`, falling back to the Host working directory when the Session has no explicit `cwd`. A `WeakMap` caches the render promise by live Agent, coalescing concurrent first assemblies and retaining byte-stable content for later steps, retries, and tool-driven turns.
 
-Every assembly prepends the cached content as a literal `operator:memory` system-prompt section with interpolation disabled. DeepSeek persists assembled system prompts into Session history; this is the accepted persisted-context pathway. Fresh, resumed, compacted, forked, and in-process spawned Agents all pass through the same assembly listener and receive their own render. Out-of-process delegated harnesses do not inherit the Host plugin.
+Every assembly prepends the cached content as a literal `operator:memory` system-prompt section with interpolation disabled and a finite order of `-900`, between the Harness identity and persona prefix in runtimes that sort the assembled sections. DeepSeek persists assembled system prompts into Session history; this is the accepted persisted-context pathway. Fresh, resumed, compacted, forked, and in-process spawned Agents all pass through the same assembly listener and receive their own render. Out-of-process delegated harnesses do not inherit the Host plugin.
 
 A rendered partition failure is successful canonical Core output and is injected unchanged. An unexpected resolution failure rejects prompt assembly and blocks the affected model call; no fallback or partial preamble is sent. Agentless diagnostic assemblies delegate without rendering.
 

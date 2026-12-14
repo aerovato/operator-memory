@@ -151,6 +151,7 @@ describe("DeepSeek adapter package", () => {
     const [first, second] = await Promise.all([firstPending, secondPending]);
     expect(first.sections[0]).toEqual({
       name: "operator:memory",
+      order: -900,
       text: "operator preamble",
       interpolate: false,
     });
@@ -215,6 +216,7 @@ type TestAgent = {
 type TestAssembly = {
   readonly sections: Array<{
     readonly name: string;
+    readonly order: number;
     readonly text: string;
     readonly interpolate?: boolean;
   }>;

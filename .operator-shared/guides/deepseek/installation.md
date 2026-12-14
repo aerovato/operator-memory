@@ -1,6 +1,6 @@
 # DeepSeek Harness Packaging and Installation
 
-Last Updated: September 30, 2026
+Last Updated: December 14, 2026
 
 Read with [`overview.md`](overview.md). Sources below are relative to `references/deepseek-harness/`.
 
@@ -16,7 +16,7 @@ Sources: `docs/architecture.md`, `packages/boot/app-boot/README.md`, `packages/b
 
 Use `dsh plugin --profile <name> add <package-or-spec>` for persistent CLI profile installation; it forwards package operations to pnpm under the profile, then reconciles installed bundle declarations. `update`, `remove`, and `why` similarly use pnpm verbs. Relative path specs are anchored to the invoking directory before forwarding; `dsh plugin --profile <name> add .` works from a built package checkout. For Web, the Plugin Manager can inspect/install bundles and edit profile selection; Host changes with HMR apply live when enabled, while headless, SDK and ACP default to startup-only patches. Replacing an already imported package version needs a process restart to load new JS. Desktop owns a reserved `desktop` profile and uses its bundled command/runtime and shell-managed plugin transaction, not the ordinary npm CLI's desktop profile command. Profile operations affect all sessions on that profile. Do not implement adapter-side package-store mutation.
 
-Install-time version compatibility is enforced through DSH peers; any exact-version exemption is an explicit risk decision, not a default installer tactic. Pnpm build-script approvals are separate. Sources: `apps/cli/README.md`, `apps/cli/reference/README.md`, `packages/boot/plugin-manager/README.md`, `packages/boot/app-boot/README.md`.
+Harness uses declared DSH peer ranges to check runtime compatibility. Operator leaves those ranges unrestricted; use a fresh conversation to verify prompt injection after a runtime update. Pnpm build-script approvals are separate. Sources: `apps/cli/README.md`, `apps/cli/reference/README.md`, `packages/boot/plugin-manager/README.md`, `packages/boot/app-boot/README.md`.
 
 ## Verification Targets
 
