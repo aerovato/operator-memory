@@ -8,6 +8,18 @@
 
 ---
 
+#### 关于 Operator Memory 未来发展的说明
+
+随着我即将开启新的职业角色，我的工作将与 Operator Memory 的发展方向高度重叠。为了在两者之间保持明确的界限，我决定停止该项目的开发。
+
+Operator Memory 目前仍可正常使用，现有源代码也将继续依据 BSD 3-Clause 许可证公开。欢迎任何希望继续开发 Operator 的人 fork 本项目。
+
+Aerovato Research 并不会停止开源工作。我们正在开发一款能够自主完成复杂任务的自我改进型个人助理，它能从每一次交互中学习，并随着时间的推移不断提升自身能力。
+
+感谢每一位使用过 Operator Memory 并为其开发作出贡献的人。如果你对我们接下来要做的事情感兴趣，欢迎在 [GitHub](https://github.com/aerovato) 或 [Twitter](https://twitter.com/AerovatoAI) 上关注我们。
+
+---
+
 ### Operator Memory：面向编码智能体的自我改进上下文引擎。
 
 Operator Memory 给你的智能体一个大脑，用于记录他们的全部工作。智能体在工作时，会自动在这个大脑中记录 —— 规格、决策、规范、研究、经验教训。每个新会话都带着上一个会话学到的一切开始。

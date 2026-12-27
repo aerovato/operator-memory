@@ -8,6 +8,18 @@
 
 ---
 
+#### Update on the future of Operator Memory
+
+As I transition into a new professional role, my work will substantially overlap with the direction of Operator Memory. To maintain a clear separation between the two, I have made the decision to discontinue development of this project.
+
+Operator Memory is still fully functional, and the existing source code remains publicly available under the BSD 3-Clause license. Anyone who wishes to continue development on Operator is welcome to fork it.
+
+Aerovato Research is not stepping away from open source work. We are developing a self-improving personal assistant that can autonomously complete complex tasks and learn from every interaction, becoming increasingly capable over time.
+
+Thank you to everyone who has used Operator Memory and contributed to its development. If you are interested in what we're building next, follow us on [GitHub](https://github.com/aerovato) or [Twitter](https://twitter.com/AerovatoAI).
+
+---
+
 ### Operator Memory: The self-improving context engine for coding agents.
 
 Operator Memory gives your agent a brain for documenting all their work. As the agent works, it automatically documents within this brain — specs, decisions, standards, research, lessons. Every new session starts knowing everything the last one learned.
